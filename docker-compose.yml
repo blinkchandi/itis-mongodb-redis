@@ -8,6 +8,30 @@ services:
       - "127.0.0.1:27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mongodb-seed:
+    image: python:3.12-slim
+    container_name: queenbee-mongodb-seed
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017
+      - MONGO_DB=queenbee
+      - TARGET_MEASURES=115200
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./data:/app/data:ro
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -q pymongo && python /app/scripts/generate-measures.py"
+    restart: "no"
 
   redis:
     image: redis:7-alpine

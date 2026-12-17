@@ -34,11 +34,12 @@ Depuis la racine du projet, exécuter :
 docker compose up -d
 ```
 
-Cette commande démarre les trois services définis dans `docker-compose.yml` :
+Cette commande démarre les trois services persistants définis dans `docker-compose.yml`, ainsi qu'un service ponctuel d'initialisation des mesures :
 
 - **MongoDB** (`mongo:7`) : base de données documentaire (inspections, mesures IoT, ruches).
 - **Redis** (`redis:7-alpine`) : stockage en mémoire (cache, sessions, limitation de débit, alertes).
 - **PostgreSQL + PostGIS** (`postgis/postgis:16-3.4`) : base de données relationnelle et géospatiale (cœur métier du cahier des charges commun).
+- **Seed des mesures** (`queenbee-mongodb-seed`) : exécute automatiquement `scripts/generate-measures.py` dès que `queenbee-mongodb` est prêt (`healthy`), puis s'arrête une fois le chargement terminé.
 
 ## 3. Vérifier les conteneurs
 
@@ -46,13 +47,14 @@ Cette commande démarre les trois services définis dans `docker-compose.yml` :
 docker compose ps
 ```
 
-Les trois conteneurs doivent être à l'état `Up` :
+Les trois conteneurs persistants doivent être à l'état `Up` (le conteneur ponctuel `queenbee-mongodb-seed` passe à `Exited (0)` après l'insertion) :
 
-| Service | Conteneur | Image | Port local |
+| Service | Conteneur | Image | Port local / Rôle |
 |---|---|---|---|
 | MongoDB | `queenbee-mongodb` | `mongo:7` | `127.0.0.1:27017` |
 | Redis | `queenbee-redis` | `redis:7-alpine` | `127.0.0.1:6379` |
 | PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5432` |
+| Seed mesures (one-shot) | `queenbee-mongodb-seed` | `python:3.12-slim` | Charge `115 200` mesures dans `queenbee-mongodb` |
 
 ## 4. Importer et vérifier les données dans MongoDB
 
@@ -92,6 +94,33 @@ Résultat attendu :
 
 ```text
 VERIFICATION REUSSIE
+```
+
+### 4.3 Génération automatique des 115 200 mesures (J1-06)
+
+Le script `scripts/generate-measures.py` génère et charge automatiquement **115 200 documents** dans la collection `queenbee.measures` du conteneur `queenbee-mongodb` (en incluant les 25 mesures initiales de `data/measures.json` et 115 175 mesures simulées cohérentes avec les ruches de `data/hives.json` et les profils climatiques de `data/sites.json`, à raison de 96 mesures par ruche et par jour).
+
+- **Lancement automatique :** dès l'exécution de `docker compose up -d`, le service `mongodb-seed` (`queenbee-mongodb-seed`) attend le `healthcheck` de `queenbee-mongodb` puis exécute directement `scripts/generate-measures.py` contre `mongodb://mongodb:27017`.
+- **Contrainte stricte de non-duplication :** même si `docker compose up -d` ou le script est relancé plusieurs fois, aucune donnée n'est dupliquée (vérification préalable du volume et des couples `(ruche_id, date)` déjà présents + `_id` BSON déterministe empêchant tout doublon côté MongoDB).
+- **Compteur intégré :** le script affiche le nombre de documents déjà présents, nouvellement ajoutés, ignorés (doublons) et le total final en base.
+
+Consulter les logs et le compteur d'insertion du chargement automatique :
+
+```bash
+docker compose logs mongodb-seed
+```
+
+Vérifier le nombre exact de mesures chargées dans `queenbee-mongodb` :
+
+```bash
+docker exec queenbee-mongodb mongosh queenbee --quiet --eval "db.measures.countDocuments()"
+# Résultat attendu : 115200
+```
+
+Exécution manuelle (optionnelle, si besoin de relancer le seed sans redémarrer les autres services) :
+
+```bash
+docker compose up mongodb-seed
 ```
 
 ## 5. Accéder aux services
