@@ -1,0 +1,244 @@
+# QueenBee – Environnement MongoDB, Redis & PostgreSQL (PostGIS)
+
+## 1. Prérequis
+
+- Docker
+- Docker Compose
+
+Vérifier les installations :
+
+```bash
+docker --version
+docker compose version
+```
+
+## 2. Configurer et démarrer les services
+
+### 2.1 Configuration de l'environnement
+
+Avant de démarrer les conteneurs, copier le fichier d'exemple `.env.example` vers `.env` :
+
+```bash
+cp .env.example .env
+```
+
+Adapter si besoin les variables de connexion PostgreSQL dans `.env` (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`).
+
+> **Important :** le fichier `.env` contient les secrets locaux et ne doit pas être versionné dans Git.
+
+### 2.2 Démarrer les 3 services Docker
+
+Depuis la racine du projet, exécuter :
+
+```bash
+docker compose up -d
+```
+
+Cette commande démarre les trois services définis dans `docker-compose.yml` :
+
+- **MongoDB** (`mongo:7`) : base de données documentaire (inspections, mesures IoT, ruches).
+- **Redis** (`redis:7-alpine`) : stockage en mémoire (cache, sessions, limitation de débit, alertes).
+- **PostgreSQL + PostGIS** (`postgis/postgis:16-3.4`) : base de données relationnelle et géospatiale (cœur métier du cahier des charges commun).
+
+## 3. Vérifier les conteneurs
+
+```bash
+docker compose ps
+```
+
+Les trois conteneurs doivent être à l'état `Up` :
+
+| Service | Conteneur | Image | Port local |
+|---|---|---|---|
+| MongoDB | `queenbee-mongodb` | `mongo:7` | `127.0.0.1:27017` |
+| Redis | `queenbee-redis` | `redis:7-alpine` | `127.0.0.1:6379` |
+| PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5432` |
+
+## 4. Importer et vérifier les données dans MongoDB
+
+### 4.1 Importation
+
+Pour importer les collections MongoDB (`hives`, `inspections`, `measures`), exécuter :
+
+```bash
+./scripts/import_data.sh
+```
+
+Le script réalise automatiquement les opérations suivantes :
+
+1. Vérification de la présence des fichiers JSON (`data/hives.json`, `data/inspections.json`, `data/measures.json`).
+2. Vérification du démarrage du conteneur `queenbee-mongodb`.
+3. Vérification que les collections sont vides (refus de réimporter en cas de données existantes pour éviter les doublons).
+4. Importation des ruches, des inspections et des mesures.
+5. Conversion des champs `date` en véritables dates BSON (`Date`).
+6. Affichage du nombre de documents importés.
+
+### 4.2 Vérification des données importées
+
+Après l'importation, exécuter le script de vérification :
+
+```bash
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < scripts/verify_data.js
+```
+
+Ce script vérifie automatiquement :
+
+- Le nombre de documents dans chaque collection.
+- Le type BSON des champs `date`.
+- La structure GeoJSON des positions des ruches.
+- La présence d'une observation contenant le mot `frelon`.
+
+Résultat attendu :
+
+```text
+VERIFICATION REUSSIE
+```
+
+## 5. Accéder aux services
+
+### 5.1 MongoDB
+
+Ouvrir le shell MongoDB sur la base `queenbee` :
+
+```bash
+docker exec -it queenbee-mongodb mongosh queenbee
+```
+
+Quelques commandes utiles :
+
+```javascript
+show collections
+db.hives.countDocuments()
+db.inspections.countDocuments()
+db.measures.countDocuments()
+db.hives.findOne({ code: "RU-0142" })
+exit
+```
+
+### 5.2 Redis
+
+Ouvrir le terminal Redis :
+
+```bash
+docker exec -it queenbee-redis redis-cli
+```
+
+Tester la connexion :
+
+```redis
+PING
+# Résultat attendu : PONG
+EXIT
+```
+
+### 5.3 PostgreSQL / PostGIS
+
+Ouvrir le shell `psql` (en utilisant les identifiants définis dans `.env`, par défaut `queenbee`) :
+
+```bash
+docker exec -it queenbee-postgres psql -U queenbee -d queenbee
+```
+
+## 6. Consulter les logs et gérer les conteneurs
+
+Consulter les logs en continu ou ponctuellement :
+
+```bash
+docker compose logs -f mongodb
+docker compose logs -f redis
+docker compose logs -f postgres
+```
+
+Arrêter / redémarrer sans perdre les données :
+
+```bash
+docker compose stop
+docker compose start
+docker compose down
+```
+
+### Remise à zéro complète
+
+Pour supprimer également les volumes Docker et toutes les données persistantes :
+
+```bash
+docker compose down -v
+docker compose up -d
+./scripts/import_data.sh
+```
+
+> **Attention :** `docker compose down -v` supprime les volumes persistants (`mongo_data`, `redis_data`, `postgres_data`). À utiliser uniquement pour une remise à zéro volontaire.
+
+---
+
+## 7. Checklist des tâches (Cahier des charges — J1 & J2)
+
+### Jour 1 — MongoDB : modéliser et interroger *(Livrable L1 · Tag `j1`)*
+
+- [X] **J1-02 — Prise en main (CRUD)** : Créer trois ruches aux caractéristiques différentes ; réaliser le cycle complet sur une inspection : créer, consulter, modifier l'état, supprimer (`deleteOne`, jamais `deleteMany` sans filtre) → `scripts/j1_crud.js`.
+- [ ] **J1-03 — Requêtes** : Au moins cinq requêtes commentées : comparaison, `$in` ou `$or`, tableau imbriqué (`$elemMatch`), projection avec tri et limite, différence entre `{ x: null }` et `$exists` → `mongo/requetes_j1.js`.
+- [ ] **J1-04 — Architectes de données** : Pour les sept concepts métier (`utilisateurs`, `ruches`, `sites`, `mesures`, `inspections`, `récoltes`, `alertes`), choisir PostgreSQL, MongoDB ou Redis selon le volume, la fréquence de lecture, la structure et les relations → tableau de décision d'une page + défense orale.
+- [ ] **J1-05 — Modèle de documents** : Inspection avec observations imbriquées ; mesures (un document par mesure, regroupement horaire ou journalier : choix argumenté, taille bornée) ; lien ruche ↔ site (imbriquer ou référencer) ; comparaison à l'équivalent relationnel → documents d'exemple, schéma et justification.
+- [ ] **J1-06 — Jeu de test volumineux** : Générer au moins 100 000 mesures (ex. 400 ruches × 96 mesures/jour × 3 jours ≈ 115 200) via un script reproductible en gardant les noms de champs du dépôt → `scripts/generate_measures.*` et comptage.
+- [ ] **J1-07 — Index mesurés** : Protocole avant/après avec `explain("executionStats")` (parcours complet, création d'index ex. `{ ruche_id: 1, date: -1 }`, nouvelle mesure, interprétation) ; ajouter un index géospatial `2dsphere` sur `hives.position` (`$near`) et un index texte sur `observations.texte` → `docs/rapport_index.md`.
+- [ ] **J1-08 — Gouvernance (début)** : Dictionnaire de données de chaque collection (champ, type, description, exemple, niveau de sensibilité) → `docs/dictionnaire.md`.
+
+### Jour 2 — MongoDB : agréger et intégrer *(Livrable L2 · Tag `j2`)*
+
+- [ ] **J2-01 — Trois pipelines d'agrégation** : (a) Mesures moyennes par ruche et par jour ; (b) ruches sans inspection depuis 30 jours avec `$lookup` et une date dynamique (`$$NOW`, `$dateSubtract`) ; (c) rapport par site. *Option* : niveau moyen de varroa par ruche avec `$unwind` → `mongo/pipelines_j2.js` et résultats commentés.
+- [ ] **J2-02 — Ordre des étapes** : Justifier la place du `$match` et vérifier son effet avec `explain` sur l'agrégation → comparaison de deux ordres.
+- [ ] **J2-03 — Validation de schéma** : Schéma JSON sur `measures` et `inspections` par `collMod` (champs obligatoires, types, bornes plausibles : température, humidité de 0 à 100, poids positif) ; montrer le rejet d'un document invalide → script de schéma et capture de l'erreur.
+- [ ] **J2-04 — Injection NoSQL** : Sur l'API d'exercice fournie en séance, reproduire l'attaque par objet d'opérateur (`{ "$ne": null }` à la place du mot de passe), puis corriger (contrôle des types, rejet des clés commençant par `$`) et rejouer l'attaque → requêtes HTTP avant et après correction.
+- [ ] **J2-05 — API d'inspections** : `POST /inspections`, `GET /inspections/:id`, `GET /ruches/:id/inspections` avec pagination ; pilote natif ou ODM (Mongoose ; PyMongo ou PyMongo Async en Python, Motor étant déprécié) ; client partagé avec pool de connexions ; gestion d'erreurs et codes `201`, `200`, `400`, `409` → code et jeu de requêtes de test (`curl` ou Postman).
+- [ ] **J2-06 — Saisies hors connexion (UC-A01)** : Identifiant généré par le client (UUID), écriture idempotente (`upsert` avec `$setOnInsert`), champ `version`, détection de conflit ; simuler deux saisies concurrentes de la même inspection et choisir une règle de résolution (dernière écriture gagne, fusion des observations ou arbitrage manuel) → scénario scripté et règle documentée.
+- [ ] **J2-07 — Pagination robuste** : Pagination par curseur sur `(date, _id)` avec l'index `{ date: -1, _id: -1 }`, plutôt que `skip` → requête et `explain`.
+- [ ] **J2-08 — Sauvegarde et restauration** : `mongodump` puis `mongorestore` dans une base de test avec comptage avant/après ; expliquer la réplication et `w: "majority"` → commandes et comptages.
+- [ ] **J2-09 — Gouvernance : qualité et traçabilité** : Règles de qualité (schéma, idempotence, rejet), journal des documents refusés, champs de traçabilité dans les documents (auteur de la saisie, date de création et de modification, origine) → dictionnaire mis à jour et exemple de document tracé.
+
+---
+
+## 8. Jeu de données (`data/`) et sources
+
+Le répertoire `data/` rassemble les fichiers JSON représentatifs du domaine apicole QueenBee :
+
+| Fichier | Documents | Contenu principal |
+|---|---:|---|
+| `data/sites.json` | 25 | Sites et bassins apicoles, coopératives, coordonnées GPS |
+| `data/hives.json` | 12 | Ruches, espèces, types de ruches, positions GeoJSON |
+| `data/inspections.json` | 4 | Inspections terrain, observations imbriquées, photos |
+| `data/measures.json` | 25 | Relevés capteurs (température, humidité, poids) |
+| `data/recoltes.json` | 5 | Récoltes de miel par ruche et plantes florales dominantes |
+| `data/alertes.json` | 5 | Alertes et incidents métier |
+| `data/users.json` | 8 | Comptes utilisateurs et rôles fictifs |
+
+### Provenance des données : réel vs simulé
+
+Le jeu de données combine un socle **issu de sources réelles** et des **données simulées cohérentes** pour les besoins du TP :
+
+#### Ce qui est réel
+
+- **La géographie et les bassins apicoles (`sites.json`)** : Les régions (Casamance, Kolda, Ziguinchor, Adamaoua, Mont Oku, Hambol/Katiola, Poro/Korhogo), leurs coordonnées GPS, leurs profils climatiques et les noms des coopératives (CAC/Miel, Oku Honey Cooperative, COOPCA-ANNOUR, UNASCACI) sont réels.
+- **Les espèces d'abeilles et types de ruches (`hives.json`)** : La présence d'*Apis mellifera adansonii* (et *monticola* au Mont Oku), ainsi que les modèles de ruches locaux (Kenyane, Langstroth, ruche conique en paille, ruche en bambou de raphia, ruche Coro) proviennent directement des études (DAPSA, MINEPIA, ANADER).
+- **Les ordres de grandeur et calendriers (`recoltes.json`, `measures.json`)** : Les poids de miel récoltés par ruche (11,4 kg à Kolda, 14,2 kg en mangrove, 21,5 kg dans l'Adamaoua, 18 kg au Mont Oku), les plantes florales dominantes (*Anacardium occidentale*, *Rhizophora racemosa*, *Daniellia oliveri*, *Schefflera abyssinica*), les périodes de miellée et les températures internes du couvain (34–35 °C) sont calés sur les études scientifiques.
+
+#### Ce qui est simulé (en gardant la cohérence avec la situation réelle)
+
+- **Les personnes (`users.json`)** : Tous les noms, prénoms, identifiants (`USR-001` à `USR-008`) et adresses email sont fictifs (seuls les noms des coopératives et de l'association commanditaire BeeAfrica du cahier des charges sont réels).
+- **Les identifiants unitaires et relevés capteurs (`hives.json`, `measures.json`)** : Les matricules (`RU-0142`, `RU-0210`, etc.) et les relevés quotidiens de température/humidité/poids de 2025 sont des séries simulées réalistes (comme le prévoit le simulateur du cahier des charges).
+- **Les événements ponctuels (`inspections.json`, `recoltes.json`, `alertes.json`)** : Les dates précises d'inspection, les photos (`.jpg`), les prédictions ML et les incidents (essaimage du 28 mars, vol de ruche du 11 avril, surchauffe du 19 juin) sont des scénarios fictifs conçus pour déclencher les règles métier (`UC-A01` à `UC-CY04`).
+
+> **Gouvernance des données :** le reste de l'analyse (catalogue détaillé, classification de sensibilité, règles de qualité, traçabilité, sécurité d'accès, cycle de vie, conformité et continuité) est démontré dans le document de gouvernance des données (`docs/gouvernance.md`).
+
+---
+
+## 9. Informations techniques
+
+| Élément | Configuration |
+|---|---|
+| MongoDB | `mongo:7` · conteneur `queenbee-mongodb` · port `27017` · base `queenbee` |
+| Redis | `redis:7-alpine` · conteneur `queenbee-redis` · port `6379` |
+| PostgreSQL / PostGIS | `postgis/postgis:16-3.4` · conteneur `queenbee-postgres` · port `5432` · variables via `.env` |
+| Persistance | Volumes Docker (`mongo_data`, `redis_data`, `postgres_data`) |
+
+Cet environnement est destiné à un usage pédagogique local. Il n'est pas configuré pour une utilisation en production.
+
