@@ -1,5 +1,5 @@
 # QueenBee – Environnement MongoDB, Redis & PostgreSQL (PostGIS)
-
+* Membre du groupe : * ETCHUCK SOBTEGOUYEM JUMAIN GUIVICE , Kemda dongmo Ingride raïssa, Syl El Housseine, ANDRIAMIHAMINA Brown-lee
 ## 1. Prérequis
 
 - Docker
