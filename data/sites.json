@@ -1,0 +1,152 @@
+[
+  {
+    "id": "SN-KOL-01",
+    "nom": "Rucher Savane Haute-Casamance (Kolda / Vélingara)",
+    "pays": "Sénégal",
+    "climat": "soudano_sahelien"
+  },
+  {
+    "id": "SN-ZIG-01",
+    "nom": "Rucher Mangrove Kamobeul & Bignona (Ziguinchor)",
+    "pays": "Sénégal",
+    "climat": "soudano_guineen_cotier"
+  },
+  {
+    "id": "SN-SED-01",
+    "nom": "Rucher Vergers Anacarde Sédhiou",
+    "pays": "Sénégal",
+    "climat": "soudano_guineen"
+  },
+  {
+    "id": "SN-KED-01",
+    "nom": "Rucher Forêt & Savane Sinthiou Roudji (Kédougou)",
+    "pays": "Sénégal",
+    "climat": "soudanien"
+  },
+  {
+    "id": "SN-TAM-01",
+    "nom": "Rucher Sénégal Oriental Tambacounda",
+    "pays": "Sénégal",
+    "climat": "soudano_sahelien"
+  },
+  {
+    "id": "SN-FAT-01",
+    "nom": "Rucher Mangrove Sine-Saloum & Joal-Fadiouth (Fatick)",
+    "pays": "Sénégal",
+    "climat": "sahelien_cotier"
+  },
+  {
+    "id": "CM-ADA-01",
+    "nom": "Rucher Plateau Ngaoundal & Tibati (Adamaoua)",
+    "pays": "Cameroun",
+    "climat": "tropical_soudano_guineen_altitude"
+  },
+  {
+    "id": "CM-ADA-02",
+    "nom": "Rucher Savane Meiganga & Banyo (Adamaoua)",
+    "pays": "Cameroun",
+    "climat": "tropical_soudano_guineen_altitude"
+  },
+  {
+    "id": "CM-NW-01",
+    "nom": "Rucher Mont Oku & Forêt Kilum-Ijim (Nord-Ouest)",
+    "pays": "Cameroun",
+    "climat": "equatorial_altitude"
+  },
+  {
+    "id": "CM-NW-02",
+    "nom": "Rucher Hauts-Plateaux Kumbo & Bamenda (Nord-Ouest)",
+    "pays": "Cameroun",
+    "climat": "equatorial_altitude"
+  },
+  {
+    "id": "CM-OU-01",
+    "nom": "Rucher Agroforestier Dschang & Foumban (Ouest)",
+    "pays": "Cameroun",
+    "climat": "equatorial_altitude"
+  },
+  {
+    "id": "CM-CE-01",
+    "nom": "Rucher Forêt-Savane Nkoteng & Bafia (Centre)",
+    "pays": "Cameroun",
+    "climat": "equatorial_transition"
+  },
+  {
+    "id": "CM-ES-01",
+    "nom": "Rucher Forestier Bertoua & Befalone (Est)",
+    "pays": "Cameroun",
+    "climat": "equatorial_guineen"
+  },
+  {
+    "id": "CM-EN-01",
+    "nom": "Rucher Savane Sèche Maroua & Mokolo (Extrême-Nord)",
+    "pays": "Cameroun",
+    "climat": "sahelo_soudanien"
+  },
+  {
+    "id": "CI-HAM-01",
+    "nom": "Rucher Centre National Katiola (Hambol)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_sub_soudanien"
+  },
+  {
+    "id": "CI-POR-01",
+    "nom": "Rucher Vergers Anacarde Korhogo (Poro)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_soudanien"
+  },
+  {
+    "id": "CI-GBE-01",
+    "nom": "Rucher Savane Préforestière Bouaké (Gbêkê)",
+    "pays": "Côte d'Ivoire",
+    "climat": "equatorial_transition"
+  },
+  {
+    "id": "CI-TCH-01",
+    "nom": "Rucher Savane Nord Ferkessédougou (Tchologo)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_soudanien"
+  },
+  {
+    "id": "CI-BAG-01",
+    "nom": "Rucher Vergers & Karité Boundiali (Bagoué)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_soudanien"
+  },
+  {
+    "id": "CI-BEL-01",
+    "nom": "Rucher Centre Yamoussoukro & Toumodi (Bélier)",
+    "pays": "Côte d'Ivoire",
+    "climat": "equatorial_transition"
+  },
+  {
+    "id": "CI-IFF-01",
+    "nom": "Rucher Centre-Est Daoukro (Iffou)",
+    "pays": "Côte d'Ivoire",
+    "climat": "equatorial_transition"
+  },
+  {
+    "id": "CI-WOR-01",
+    "nom": "Rucher Nord-Ouest Séguéla (Worodougou)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_sub_soudanien"
+  },
+  {
+    "id": "CI-TON-01",
+    "nom": "Rucher Montagneux Man (Tonkpi)",
+    "pays": "Côte d'Ivoire",
+    "climat": "equatorial_montagne"
+  },
+  {
+    "id": "CI-IND-01",
+    "nom": "Rucher Agroforestier Abengourou (Indénié-Djuablin)",
+    "pays": "Côte d'Ivoire",
+    "climat": "equatorial_guineen"
+  },
+  {
+    "id": "CI-BAF-01",
+    "nom": "Rucher Savane Touba (Bafing)",
+    "pays": "Côte d'Ivoire",
+    "climat": "tropical_sub_soudanien"
+  }
+]

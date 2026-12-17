@@ -1,0 +1,37 @@
+[
+  {
+    "id_ruche": "RU-0211",
+    "type": "stress_thermique",
+    "message": "Température interne critique de 39.5°C (+4.5°C au-dessus de la normale du couvain) et humidité à 47% détectées sur le site SN-ZIG-01.",
+    "date": "2025-06-19T06:00:00Z",
+    "traitee": true
+  },
+  {
+    "id_ruche": "RU-0143",
+    "type": "essaimage",
+    "message": "Chute brutale de poids de -1.4 kg enregistrée hors période de récolte sur SN-KOL-01, précédée d'une baisse d'activité acoustique.",
+    "date": "2025-03-28T06:00:00Z",
+    "traitee": true
+  },
+  {
+    "id_ruche": "RU-0815",
+    "type": "deplacement_anormal",
+    "message": "Alerte sécurité (UC-CY04) : dérive GPS de 320 mètres hors zone de tolérance sans transhumance déclarée sur le site CI-POR-01.",
+    "date": "2025-04-11T02:15:00Z",
+    "traitee": true
+  },
+  {
+    "id_ruche": "RU-0402",
+    "type": "affaiblissement_colonie",
+    "message": "Chute d'activité acoustique de 34% sur 72h et stagnation du poids en pleine miellée sur CM-ADA-01. Inspection prioritaire requise.",
+    "date": "2025-04-25T06:00:00Z",
+    "traitee": false
+  },
+  {
+    "id_ruche": "RU-0904",
+    "type": "capteur_silencieux",
+    "message": "Absence de trame LoRaWAN depuis plus de 2 cycles de mesure (batterie faible estimée à 8%) sur le site CI-GBE-01.",
+    "date": "2025-11-04T06:00:00Z",
+    "traitee": false
+  }
+]

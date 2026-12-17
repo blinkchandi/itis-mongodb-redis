@@ -1,0 +1,219 @@
+[
+  {
+    "code": "RU-0142",
+    "site": "SN-KOL-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "savane_boisee",
+      "ombre",
+      "ruche_kenyane"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -14.9504,
+        12.8802
+      ]
+    }
+  },
+  {
+    "code": "RU-0143",
+    "site": "SN-KOL-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "verger_anacarde",
+      "mi_ombre",
+      "ruche_traditionnelle_paille"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -14.9498,
+        12.8805
+      ]
+    }
+  },
+  {
+    "code": "RU-0210",
+    "site": "SN-ZIG-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "mangrove",
+      "bord_bolong",
+      "ruche_langstroth"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -16.4312,
+        12.5208
+      ]
+    }
+  },
+  {
+    "code": "RU-0211",
+    "site": "SN-ZIG-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": false,
+    "tags": [
+      "foret_classee",
+      "ombre",
+      "alerte_thermique"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -16.4305,
+        12.5214
+      ]
+    }
+  },
+  {
+    "code": "RU-0305",
+    "site": "SN-KED-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "colline",
+      "savane_arboree",
+      "ruche_coro"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -12.1815,
+        12.5610
+      ]
+    }
+  },
+  {
+    "code": "RU-0401",
+    "site": "CM-ADA-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "plateau",
+      "savane_daniellia",
+      "ruche_conique_paille"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        13.2718,
+        6.4712
+      ]
+    }
+  },
+  {
+    "code": "RU-0402",
+    "site": "CM-ADA-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "galerie_forestiere",
+      "proximite_cours_eau",
+      "ruche_kenyane"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        13.2724,
+        6.4709
+      ]
+    }
+  },
+  {
+    "code": "RU-0512",
+    "site": "CM-NW-01",
+    "espece": "Apis mellifera adansonii x monticola",
+    "actif": true,
+    "tags": [
+      "montagne",
+      "foret_altitude",
+      "miel_blanc_oku",
+      "ruche_bambou_raphia"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        10.5211,
+        6.2015
+      ]
+    }
+  },
+  {
+    "code": "RU-0608",
+    "site": "CM-OU-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "agroforesterie",
+      "cafeier_avocatier",
+      "ruche_langstroth"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        10.0514,
+        5.4408
+      ]
+    }
+  },
+  {
+    "code": "RU-0701",
+    "site": "CI-HAM-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "verger_anacarde",
+      "ombre",
+      "ruche_langstroth"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -5.1012,
+        8.1415
+      ]
+    }
+  },
+  {
+    "code": "RU-0815",
+    "site": "CI-POR-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "verger_anacarde",
+      "savane_karite",
+      "ruche_kenyane"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -5.6315,
+        9.4512
+      ]
+    }
+  },
+  {
+    "code": "RU-0904",
+    "site": "CI-GBE-01",
+    "espece": "Apis mellifera adansonii",
+    "actif": true,
+    "tags": [
+      "savane_preforestiere",
+      "teck_gmelina",
+      "ruche_kenyane"
+    ],
+    "position": {
+      "type": "Point",
+      "coordinates": [
+        -5.0311,
+        7.6914
+      ]
+    }
+  }
+]

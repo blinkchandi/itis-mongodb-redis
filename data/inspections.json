@@ -1,0 +1,86 @@
+[
+  {
+    "ruche_id": "RU-0142",
+    "date": "2025-03-14T09:00:00Z",
+    "etat": "bon",
+    "observations": [
+      {
+        "type": "couvain",
+        "etat": "compact"
+      },
+      {
+        "type": "varroa",
+        "niveau": 1,
+        "photos": [
+          "varroa_0142_202503.jpg"
+        ]
+      },
+      {
+        "type": "note",
+        "texte": "Activité normale d'Apis mellifera adansonii sur floraison anacardier. Présence de guêpiers à surveiller."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0211",
+    "date": "2025-06-19T14:30:00Z",
+    "etat": "critique",
+    "observations": [
+      {
+        "type": "reine",
+        "etat": "absente"
+      },
+      {
+        "type": "stress_thermique",
+        "niveau": 4,
+        "photos": [
+          "stress_0211_202506.jpg"
+        ]
+      },
+      {
+        "type": "note",
+        "texte": "Surchauffe interne détectée suite à l'alerte IoT. Colonie affaiblie après essaimage partiel."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0401",
+    "date": "2025-04-09T10:15:00Z",
+    "etat": "excellent",
+    "observations": [
+      {
+        "type": "couvain",
+        "etat": "abondant"
+      },
+      {
+        "type": "hausse",
+        "etat": "operculée_85_pct",
+        "photos": [
+          "hausse_0401_202504.jpg"
+        ]
+      },
+      {
+        "type": "note",
+        "texte": "Forte miellée sur Daniellia oliveri. Prête pour la récolte sous 5 jours."
+      }
+    ]
+  },
+  {
+    "ruche_id": "RU-0701",
+    "date": "2025-02-27T08:45:00Z",
+    "etat": "moyen",
+    "observations": [
+      {
+        "type": "parasite",
+        "etat": "fausse_teigne_debut",
+        "photos": [
+          "teigne_0701_202502.jpg"
+        ]
+      },
+      {
+        "type": "note",
+        "texte": "Nettoyage du plateau effectué et renforcement de la protection anti-fourmis sur le support métallique."
+      }
+    ]
+  }
+]

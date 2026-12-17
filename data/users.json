@@ -1,0 +1,98 @@
+[
+  {
+    "id": "USR-001",
+    "nom": "Diallo",
+    "prenom": "Aminata",
+    "email": "aminata.diallo@cacmiel.sn",
+    "role": "apiculteur",
+    "pays": "Sénégal",
+    "site_id": "SN-KOL-01",
+    "cooperative": "COOP-SN-01",
+    "mfa_active": false,
+    "actif": true
+  },
+  {
+    "id": "USR-002",
+    "nom": "Badji",
+    "prenom": "Mamadou",
+    "email": "m.badji@cacmiel.sn",
+    "role": "apiculteur",
+    "pays": "Sénégal",
+    "site_id": "SN-ZIG-01",
+    "cooperative": "COOP-SN-03",
+    "mfa_active": false,
+    "actif": true
+  },
+  {
+    "id": "USR-003",
+    "nom": "Njoya",
+    "prenom": "Ibrahim",
+    "email": "i.njoya@coopca-annour.cm",
+    "role": "apiculteur",
+    "pays": "Cameroun",
+    "site_id": "CM-ADA-01",
+    "cooperative": "COOP-CM-01",
+    "mfa_active": false,
+    "actif": true
+  },
+  {
+    "id": "USR-004",
+    "nom": "Kouassi",
+    "prenom": "Adjoua",
+    "email": "adjoua.kouassi@unascaci.ci",
+    "role": "apiculteur",
+    "pays": "Côte d'Ivoire",
+    "site_id": "CI-HAM-01",
+    "cooperative": "COOP-CI-01",
+    "mfa_active": false,
+    "actif": true
+  },
+  {
+    "id": "USR-005",
+    "nom": "Sagna",
+    "prenom": "Ousmane",
+    "email": "ousmane.sagna@beeafrica.org",
+    "role": "coordinateur",
+    "pays": "Sénégal",
+    "site_id": "SN-ZIG-01",
+    "cooperative": null,
+    "mfa_active": true,
+    "actif": true
+  },
+  {
+    "id": "USR-006",
+    "nom": "Tchinda",
+    "prenom": "Clarisse",
+    "email": "clarisse.tchinda@beeafrica.org",
+    "role": "coordinateur",
+    "pays": "Cameroun",
+    "site_id": "CM-NW-01",
+    "cooperative": null,
+    "mfa_active": true,
+    "actif": true
+  },
+  {
+    "id": "USR-007",
+    "nom": "Koné",
+    "prenom": "Seydou",
+    "email": "seydou.kone@beeafrica.org",
+    "role": "gestionnaire",
+    "pays": "Multi-sites",
+    "site_id": null,
+    "cooperative": null,
+    "mfa_active": true,
+    "actif": true
+  },
+  {
+    "id": "USR-008",
+    "nom": "Admin",
+    "prenom": "BeeAfrica",
+    "email": "admin.soc@beeafrica.org",
+    "role": "admin",
+    "pays": "Multi-sites",
+    "site_id": null,
+    "cooperative": null,
+    "mfa_active": true,
+    "actif": true
+  }
+]

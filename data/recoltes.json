@@ -1,0 +1,62 @@
+[
+  {
+    "id": "REC-2025-001",
+    "ruche_id": "RU-0142",
+    "site_id": "SN-KOL-01",
+    "apiculteur_id": "USR-001",
+    "date": "2025-04-02T11:00:00Z",
+    "poids_declare_kg": 11.4,
+    "poids_predit_ml_kg": 11.8,
+    "ecart_pct": -3.4,
+    "statut_validation": "validee",
+    "flore_dominante": "Anacardium occidentale"
+  },
+  {
+    "id": "REC-2025-002",
+    "ruche_id": "RU-0210",
+    "site_id": "SN-ZIG-01",
+    "apiculteur_id": "USR-002",
+    "date": "2025-06-28T10:30:00Z",
+    "poids_declare_kg": 14.2,
+    "poids_predit_ml_kg": 13.9,
+    "ecart_pct": 2.2,
+    "statut_validation": "validee",
+    "flore_dominante": "Rhizophora racemosa (Mangrove)"
+  },
+  {
+    "id": "REC-2025-003",
+    "ruche_id": "RU-0401",
+    "site_id": "CM-ADA-01",
+    "apiculteur_id": "USR-003",
+    "date": "2025-04-18T09:15:00Z",
+    "poids_declare_kg": 21.5,
+    "poids_predit_ml_kg": 22.1,
+    "ecart_pct": -2.7,
+    "statut_validation": "validee",
+    "flore_dominante": "Daniellia oliveri"
+  },
+  {
+    "id": "REC-2025-004",
+    "ruche_id": "RU-0512",
+    "site_id": "CM-NW-01",
+    "apiculteur_id": "USR-006",
+    "date": "2025-05-05T15:00:00Z",
+    "poids_declare_kg": 18.0,
+    "poids_predit_ml_kg": 17.6,
+    "ecart_pct": 2.3,
+    "statut_validation": "validee",
+    "flore_dominante": "Schefflera abyssinica (Miel blanc d'Oku)"
+  },
+  {
+    "id": "REC-2025-005",
+    "ruche_id": "RU-0701",
+    "site_id": "CI-HAM-01",
+    "apiculteur_id": "USR-004",
+    "date": "2025-03-19T12:00:00Z",
+    "poids_declare_kg": 10.2,
+    "poids_predit_ml_kg": 16.5,
+    "ecart_pct": -38.2,
+    "statut_validation": "ecart_a_investiguer",
+    "flore_dominante": "Anacardium occidentale"
+  }
+]

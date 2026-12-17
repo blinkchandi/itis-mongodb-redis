@@ -1,0 +1,177 @@
+[
+  {
+    "ruche_id": "RU-0142",
+    "date": "2025-03-14T06:00:00Z",
+    "temperature": 34.4,
+    "humidite": 64,
+    "poids_kg": 25.4
+  },
+  {
+    "ruche_id": "RU-0142",
+    "date": "2025-03-15T06:00:00Z",
+    "temperature": 34.6,
+    "humidite": 63,
+    "poids_kg": 25.8
+  },
+  {
+    "ruche_id": "RU-0142",
+    "date": "2025-08-20T06:00:00Z",
+    "temperature": 34.0,
+    "humidite": 79,
+    "poids_kg": 21.2
+  },
+  {
+    "ruche_id": "RU-0143",
+    "date": "2025-03-14T06:00:00Z",
+    "temperature": 34.2,
+    "humidite": 66,
+    "poids_kg": 19.6
+  },
+  {
+    "ruche_id": "RU-0143",
+    "date": "2025-03-15T06:00:00Z",
+    "temperature": 34.3,
+    "humidite": 65,
+    "poids_kg": 19.8
+  },
+  {
+    "ruche_id": "RU-0210",
+    "date": "2025-06-18T06:00:00Z",
+    "temperature": 34.7,
+    "humidite": 72,
+    "poids_kg": 31.1
+  },
+  {
+    "ruche_id": "RU-0210",
+    "date": "2025-06-19T06:00:00Z",
+    "temperature": 34.8,
+    "humidite": 71,
+    "poids_kg": 31.5
+  },
+  {
+    "ruche_id": "RU-0211",
+    "date": "2025-06-18T06:00:00Z",
+    "temperature": 38.9,
+    "humidite": 50,
+    "poids_kg": 18.4
+  },
+  {
+    "ruche_id": "RU-0211",
+    "date": "2025-06-19T06:00:00Z",
+    "temperature": 39.5,
+    "humidite": 47,
+    "poids_kg": 18.1
+  },
+  {
+    "ruche_id": "RU-0305",
+    "date": "2025-04-05T06:00:00Z",
+    "temperature": 34.8,
+    "humidite": 58,
+    "poids_kg": 28.9
+  },
+  {
+    "ruche_id": "RU-0305",
+    "date": "2025-04-06T06:00:00Z",
+    "temperature": 34.9,
+    "humidite": 57,
+    "poids_kg": 29.3
+  },
+  {
+    "ruche_id": "RU-0401",
+    "date": "2025-04-09T06:00:00Z",
+    "temperature": 34.5,
+    "humidite": 63,
+    "poids_kg": 35.6
+  },
+  {
+    "ruche_id": "RU-0401",
+    "date": "2025-04-10T06:00:00Z",
+    "temperature": 34.7,
+    "humidite": 62,
+    "poids_kg": 36.1
+  },
+  {
+    "ruche_id": "RU-0402",
+    "date": "2025-04-09T06:00:00Z",
+    "temperature": 34.3,
+    "humidite": 65,
+    "poids_kg": 33.4
+  },
+  {
+    "ruche_id": "RU-0402",
+    "date": "2025-04-10T06:00:00Z",
+    "temperature": 34.4,
+    "humidite": 64,
+    "poids_kg": 33.9
+  },
+  {
+    "ruche_id": "RU-0512",
+    "date": "2025-04-22T06:00:00Z",
+    "temperature": 33.9,
+    "humidite": 68,
+    "poids_kg": 32.4
+  },
+  {
+    "ruche_id": "RU-0512",
+    "date": "2025-11-15T06:00:00Z",
+    "temperature": 34.1,
+    "humidite": 66,
+    "poids_kg": 27.8
+  },
+  {
+    "ruche_id": "RU-0608",
+    "date": "2025-05-03T06:00:00Z",
+    "temperature": 34.4,
+    "humidite": 67,
+    "poids_kg": 30.8
+  },
+  {
+    "ruche_id": "RU-0608",
+    "date": "2025-05-04T06:00:00Z",
+    "temperature": 34.5,
+    "humidite": 66,
+    "poids_kg": 31.2
+  },
+  {
+    "ruche_id": "RU-0701",
+    "date": "2025-02-27T06:00:00Z",
+    "temperature": 34.8,
+    "humidite": 59,
+    "poids_kg": 29.2
+  },
+  {
+    "ruche_id": "RU-0701",
+    "date": "2025-02-28T06:00:00Z",
+    "temperature": 35.0,
+    "humidite": 58,
+    "poids_kg": 29.6
+  },
+  {
+    "ruche_id": "RU-0815",
+    "date": "2025-03-04T06:00:00Z",
+    "temperature": 35.1,
+    "humidite": 55,
+    "poids_kg": 30.1
+  },
+  {
+    "ruche_id": "RU-0815",
+    "date": "2025-11-12T06:00:00Z",
+    "temperature": 34.6,
+    "humidite": 65,
+    "poids_kg": 24.3
+  },
+  {
+    "ruche_id": "RU-0904",
+    "date": "2025-10-25T06:00:00Z",
+    "temperature": 34.5,
+    "humidite": 68,
+    "poids_kg": 23.7
+  },
+  {
+    "ruche_id": "RU-0904",
+    "date": "2025-10-26T06:00:00Z",
+    "temperature": 34.6,
+    "humidite": 67,
+    "poids_kg": 24.0
+  }
+]
