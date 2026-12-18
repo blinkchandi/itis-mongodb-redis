@@ -53,7 +53,7 @@ Les trois conteneurs persistants doivent être à l'état `Up` (le conteneur pon
 |---|---|---|---|
 | MongoDB | `queenbee-mongodb` | `mongo:7` | `127.0.0.1:27017` |
 | Redis | `queenbee-redis` | `redis:7-alpine` | `127.0.0.1:6379` |
-| PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5432` |
+| PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5433` |
 | Seed mesures (one-shot) | `queenbee-mongodb-seed` | `python:3.12-slim` | Charge `115 200` mesures dans `queenbee-mongodb` |
 
 ## 4. Importer et vérifier les données dans MongoDB
@@ -206,7 +206,7 @@ docker compose up -d
 
 - [X] **J1-02 — Prise en main (CRUD)** : Créer trois ruches aux caractéristiques différentes ; réaliser le cycle complet sur une inspection : créer, consulter, modifier l'état, supprimer (`deleteOne`, jamais `deleteMany` sans filtre) → `scripts/j1_crud.js`.
 - [ ] **J1-03 — Requêtes** : Au moins cinq requêtes commentées : comparaison, `$in` ou `$or`, tableau imbriqué (`$elemMatch`), projection avec tri et limite, différence entre `{ x: null }` et `$exists` → `mongo/requetes_j1.js`.
-- [ ] **J1-04 — Architectes de données** : Pour les sept concepts métier (`utilisateurs`, `ruches`, `sites`, `mesures`, `inspections`, `récoltes`, `alertes`), choisir PostgreSQL, MongoDB ou Redis selon le volume, la fréquence de lecture, la structure et les relations → tableau de décision d'une page + défense orale.
+- [X] **J1-04 — Architectes de données** : Pour les sept concepts métier (`utilisateurs`, `ruches`, `sites`, `mesures`, `inspections`, `récoltes`, `alertes`), choix PostgreSQL, MongoDB ou Redis documentés selon le volume, la fréquence de lecture, la structure et les relations → `docs/j1_04_decision_stockage.md`.
 - [ ] **J1-05 — Modèle de documents** : Inspection avec observations imbriquées ; mesures (un document par mesure, regroupement horaire ou journalier : choix argumenté, taille bornée) ; lien ruche ↔ site (imbriquer ou référencer) ; comparaison à l'équivalent relationnel → documents d'exemple, schéma et justification.
 - [ ] **J1-06 — Jeu de test volumineux** : Générer au moins 100 000 mesures (ex. 400 ruches × 96 mesures/jour × 3 jours ≈ 115 200) via un script reproductible en gardant les noms de champs du dépôt → `scripts/generate_measures.*` et comptage.
 - [ ] **J1-07 — Index mesurés** : Protocole avant/après avec `explain("executionStats")` (parcours complet, création d'index ex. `{ ruche_id: 1, date: -1 }`, nouvelle mesure, interprétation) ; ajouter un index géospatial `2dsphere` sur `hives.position` (`$near`) et un index texte sur `observations.texte` → `docs/rapport_index.md`.
@@ -214,17 +214,30 @@ docker compose up -d
 
 ### Jour 2 — MongoDB : agréger et intégrer *(Livrable L2 · Tag `j2`)*
 
-- [ ] **J2-01 — Trois pipelines d'agrégation** : (a) Mesures moyennes par ruche et par jour ; (b) ruches sans inspection depuis 30 jours avec `$lookup` et une date dynamique (`$$NOW`, `$dateSubtract`) ; (c) rapport par site. *Option* : niveau moyen de varroa par ruche avec `$unwind` → `mongo/pipelines_j2.js` et résultats commentés.
-- [ ] **J2-02 — Ordre des étapes** : Justifier la place du `$match` et vérifier son effet avec `explain` sur l'agrégation → comparaison de deux ordres.
-- [ ] **J2-03 — Validation de schéma** : Schéma JSON sur `measures` et `inspections` par `collMod` (champs obligatoires, types, bornes plausibles : température, humidité de 0 à 100, poids positif) ; montrer le rejet d'un document invalide → script de schéma et capture de l'erreur.
-- [ ] **J2-04 — Injection NoSQL** : Sur l'API d'exercice fournie en séance, reproduire l'attaque par objet d'opérateur (`{ "$ne": null }` à la place du mot de passe), puis corriger (contrôle des types, rejet des clés commençant par `$`) et rejouer l'attaque → requêtes HTTP avant et après correction.
-- [ ] **J2-05 — API d'inspections** : `POST /inspections`, `GET /inspections/:id`, `GET /ruches/:id/inspections` avec pagination ; pilote natif ou ODM (Mongoose ; PyMongo ou PyMongo Async en Python, Motor étant déprécié) ; client partagé avec pool de connexions ; gestion d'erreurs et codes `201`, `200`, `400`, `409` → code et jeu de requêtes de test (`curl` ou Postman).
-- [ ] **J2-06 — Saisies hors connexion (UC-A01)** : Identifiant généré par le client (UUID), écriture idempotente (`upsert` avec `$setOnInsert`), champ `version`, détection de conflit ; simuler deux saisies concurrentes de la même inspection et choisir une règle de résolution (dernière écriture gagne, fusion des observations ou arbitrage manuel) → scénario scripté et règle documentée.
-- [ ] **J2-07 — Pagination robuste** : Pagination par curseur sur `(date, _id)` avec l'index `{ date: -1, _id: -1 }`, plutôt que `skip` → requête et `explain`.
-- [ ] **J2-08 — Sauvegarde et restauration** : `mongodump` puis `mongorestore` dans une base de test avec comptage avant/après ; expliquer la réplication et `w: "majority"` → commandes et comptages.
-- [ ] **J2-09 — Gouvernance : qualité et traçabilité** : Règles de qualité (schéma, idempotence, rejet), journal des documents refusés, champs de traçabilité dans les documents (auteur de la saisie, date de création et de modification, origine) → dictionnaire mis à jour et exemple de document tracé.
+- [X] **J2-01 — Trois pipelines d'agrégation** : (a) Mesures moyennes par ruche et par jour ; (b) ruches sans inspection depuis 30 jours avec `$lookup` et une date dynamique (`$$NOW`, `$dateSubtract`) ; (c) rapport par site. Option varroa avec `$unwind` → `mongo/pipelines_j2.js` et `docs/j2_01_resultats.md`.
+- [X] **J2-02 — Ordre des étapes** : Place du `$match` justifiée et effet vérifié avec `explain("executionStats")` → `mongo/j2_02_order_steps.js` et `docs/j2_02_ordre_etapes.md`.
+- [X] **J2-03 — Validation de schéma** : Schémas JSON sur `measures` et `inspections` appliqués par `collMod`, avec types, champs obligatoires et bornes plausibles ; tests de rejet d'une mesure et d'une inspection invalides → `mongo/j2_03_validation.js` et `docs/j2_03_validation.md`.
+- [X] **J2-04 — Injection NoSQL** : API Node.js avec reproduction contrôlée de l'attaque `$ne`, puis validation stricte des entrées avant requête MongoDB → `api/server.js`, Swagger et `api/test_http.js`.
+- [X] **J2-05 — API d'inspections** : `POST /inspections`, `GET /inspections/:id`, `GET /ruches/:id/inspections` avec pagination ; pilote natif, Swagger, pool de connexions partagé ; gestion des erreurs et codes `201`, `200`, `400`, `409` → `api/server.js` et `docs/j2_04_05_api.md`.
+- [X] **J2-06 — Saisies hors connexion (UC-A01)** : UUID, `$setOnInsert`, champ `version`, empreinte du contenu et détection de conflit ; règle d'arbitrage manuel documentée → `api/test_j2_06.js` et `docs/j2_06_hors_connexion.md`.
+- [X] **J2-07 — Pagination robuste** : Curseur `(date, _id)`, index `{ date: -1, _id: -1 }` et index par ruche, comparaison `curseur / skip` → `mongo/j2_07_cursor.js` et `docs/j2_07_pagination.md`.
+- [X] **J2-08 — Sauvegarde et restauration** : Sauvegarde compressée, restauration dans `queenbee_test`, 115 224 documents restaurés sans échec ; réplication et `w: "majority"` expliqués → `scripts/j2_08_backup.sh` et `docs/j2_08_sauvegarde.md`.
+- [X] **J2-09 — Gouvernance : qualité et traçabilité** : Schémas, idempotence, rejet, journal `rejected_documents` sans données brutes, champs de traçabilité dans les inspections → `mongo/j2_09_governance.js`, `api/test_j2_09.js` et `docs/j2_09_gouvernance_qualite.md`.
 
 ---
+
+### Jour 3 — Redis, gouvernance et restitution
+
+- [X] **J3-01 — Structures Redis** : Hachage du dernier état, ensemble trié des risques, liste FIFO des visites et convention de clés → `redis/j3_01_structures.sh` et `docs/j3_01_structures_redis.md`.
+- [X] **J3-02 — Cache du tableau de bord** : Cache-aside `synthese:<site>`, TTL 60-89 s, compteur hit/miss, verrou possédé et invalidation après inspection → API `/synthese/:site` et `docs/j3_02_cache_tableau_bord.md`.
+- [X] **J3-03 — Mesure du gain** : Série de 100 requêtes avec/sans cache, compteurs Redis et rapport d'une page → `api/test_j3_03.js` et `docs/j3_03_mesure_gain.md`.
+- [X] **J3-04 — Sessions et révocation** : Sessions Redis hachées, TTL 900 secondes, lecture et suppression par `jti` → `api/test_j3_04.js` et `docs/j3_04_sessions.md`.
+- [X] **J3-05 — Blocage après cinq échecs** : Compteurs Lua atomiques par login/IP, fenêtre 900 s, réponse 429 et remise à zéro → `api/test_j3_05.js` et `docs/j3_05_blocage_login.md`.
+- [X] **J3-06 — Limitation de débit** : 60 requêtes/min/IP en fenêtre fixe, Redis, réponse 429 et comparaison avec la fenêtre glissante → `api/test_j3_06.js` et `docs/j3_06_limitation_debit.md`.
+- [X] **J3-07 — Sécuriser Redis** : Mot de passe, ACL limitée, port lié à localhost et secrets `.env` → `docker-compose.override.yml`, `redis/init-secure.sh`, `api/test_j3_07.js` et `docs/j3_07_securite_redis.md`.
+- [X] **J3-08 — Alertes** : Publication sur `alertes:<site>` lors d'une inspection critique, abonné Node.js et absence de durabilité documentée → `api/test_j3_08.js` et `docs/j3_08_alertes.md`.
+- [X] **J3-09 — Gouvernance complète** : Catalogue, classification, qualité, traçabilité, accès, cycle de vie, conformité, continuité, responsabilités et décisions → `docs/gouvernance.md`.
+- [X] **J3-10 — Présentation** : Support chronométré de cinq minutes, 6 diapositives, MongoDB/Redis/PostgreSQL, chiffres et gouvernance → `presentation/presentation_5_minutes.md`.
 
 ## 8. Jeu de données (`data/`) et sources
 
@@ -266,7 +279,7 @@ Le jeu de données combine un socle **issu de sources réelles** et des **donné
 |---|---|
 | MongoDB | `mongo:7` · conteneur `queenbee-mongodb` · port `27017` · base `queenbee` |
 | Redis | `redis:7-alpine` · conteneur `queenbee-redis` · port `6379` |
-| PostgreSQL / PostGIS | `postgis/postgis:16-3.4` · conteneur `queenbee-postgres` · port `5432` · variables via `.env` |
+| PostgreSQL / PostGIS | `postgis/postgis:16-3.4` · conteneur `queenbee-postgres` · port `5433` · variables via `.env` |
 | Persistance | Volumes Docker (`mongo_data`, `redis_data`, `postgres_data`) |
 
 Cet environnement est destiné à un usage pédagogique local. Il n'est pas configuré pour une utilisation en production.
