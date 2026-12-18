@@ -76,6 +76,9 @@ cp .env.example .env
 
 ### 3.3 Démarrer toute la stack (Bases + Distribution auto + API)
 
+> **Pourquoi l'API est-elle automatisée dans Docker ?**  
+> L'API QueenBee a été conteneurisée (`Dockerfile` + service `api` dans `docker-compose.yml`) afin de **faciliter la portabilité du projet** (fonctionnement identique sous Linux, macOS et Windows sans dépendre de la version locale de Node.js) et de garantir **un environnement propre, isolé et reproductible** dès le premier `docker compose up -d --build`.
+
 ```bash
 docker compose up -d --build
 docker compose ps
