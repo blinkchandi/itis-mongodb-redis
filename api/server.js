@@ -731,9 +731,10 @@ export async function startServer() {
   await getDatabase().collection("inspections").createIndex(
     { date: -1, _id: -1 }
   );
-  return app.listen(port, "127.0.0.1", () => {
-    console.log(`QueenBee API: http://127.0.0.1:${port}`);
-    console.log(`Swagger: http://127.0.0.1:${port}/docs`);
+  const host = process.env.HOST || "127.0.0.1";
+  return app.listen(port, host, () => {
+    console.log(`QueenBee API: http://${host}:${port}`);
+    console.log(`Swagger: http://${host}:${port}/docs`);
   });
 }
 
