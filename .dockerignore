@@ -1,0 +1,7 @@
+node_modules
+.env
+.git
+docs
+presentation
+static
+scripts/__pycache__

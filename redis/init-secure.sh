@@ -12,7 +12,7 @@ port 6379
 appendonly yes
 requirepass ${REDIS_PASSWORD}
 user default off
-user queenbee_app on >${REDIS_APP_PASSWORD} ~* &* +ping +select +info +incr +expire +ttl +del +hset +hgetall +zadd +zrevrange +zcard +rpush +lpop +llen +hlen +zrange +zrem +eval +get +set +exists +type +hello +auth +client +publish +subscribe +psubscribe +unsubscribe +punsubscribe
+user queenbee_app on >${REDIS_APP_PASSWORD} ~* &* +ping +select +info +incr +expire +ttl +del +hset +hgetall +sadd +smembers +zadd +zrevrange +zcard +rpush +lpop +lpos +lrange +llen +hlen +zrange +zrem +eval +get +set +exists +type +hello +auth +client +publish +subscribe +psubscribe +unsubscribe +punsubscribe
 EOF
 
 exec redis-server /tmp/redis.conf

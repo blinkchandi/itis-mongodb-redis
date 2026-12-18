@@ -32,14 +32,15 @@
 ```text
 .
 ├── README.md                                        # Guide complet du dépôt
-├── docker-compose.yml                               # MongoDB 7, Seed Python, Redis 7, PostgreSQL/PostGIS
+├── Dockerfile                                       # Image Node.js 20 pour le lancement automatique de l'API
+├── docker-compose.yml                               # MongoDB 7, Redis 7, PostgreSQL/PostGIS, data-bootstrap, API
 ├── docker-compose.override.yml                      # Sécurisation Redis (ACL queenbee_app, requirepass, default off)
 ├── .env.example                                     # Modèle des variables d'environnement (sans secret)
 ├── package.json                                     # API Express + scripts de tests automatisés
 ├── api/                                             # API QueenBee (server.js, db.js, redis.js, tests J2 & J3)
 ├── mongo/                                           # Requêtes J1, pipelines J2, schémas JSON, curseur, gouvernance
 ├── redis/                                           # init-secure.sh (ACL/sécurité) et j3_01_structures.sh
-├── scripts/                                         # import_data.sh, verify_data.js, generate-measures.py, backup
+├── scripts/                                         # bootstrap_data.py, convert_json_to_postgres.py, generate-measures.py, import_data.sh, verify_data.js, backup
 ├── data/                                            # Jeu de données JSON (sites, hives, inspections, measures, ...)
 ├── docs/
 │   ├── dictionnaire.md                              # Dictionnaire des collections MongoDB et clés Redis (J1-08 / J2-09)
@@ -73,77 +74,133 @@ cp .env.example .env
 
 > **Sécurité :** `.env` est ignoré par Git (`.gitignore`). Ne jamais commiter de secrets réels.
 
-### 3.3 Démarrer l'infrastructure Docker
+### 3.3 Démarrer toute la stack (Bases + Distribution auto + API)
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 docker compose ps
 ```
 
-Services démarrés :
+Cette commande démarre automatiquement **tous les services** dans l'ordre :
 
 | Service | Conteneur | Image | Port local / Rôle |
 |---|---|---|---|
-| MongoDB | `queenbee-mongodb` | `mongo:7` | `127.0.0.1:27017` (base `queenbee`) |
-| Seed mesures *(one-shot)* | `queenbee-mongodb-seed` | `python:3.12-slim` | Exécute `scripts/generate-measures.py` automatiquement dès que MongoDB est prêt (**115 200 mesures**, sans doublon) |
-| Redis *(sécurisé via override)* | `queenbee-redis` | `redis:7-alpine` | `127.0.0.1:6379` (ACL `queenbee_app`, `default off`) |
-| PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5432` (variables `.env`) |
+| MongoDB | `queenbee-mongodb` | `mongo:7` | `127.0.0.1:27017` — base `queenbee` (`inspections`, `measures`, copie `hives`) |
+| Redis *(sécurisé via override)* | `queenbee-redis` | `redis:7-alpine` | `127.0.0.1:6379` — ACL `queenbee_app`, `default off`, alertes & cache |
+| PostgreSQL / PostGIS | `queenbee-postgres` | `postgis/postgis:16-3.4` | `127.0.0.1:5432` — schéma Merise (`sites`, `users`, `hives`, `hive_tags`, `recoltes`) |
+| Distribution auto *(one-shot)* | `queenbee-data-bootstrap` | `python:3.12-slim` | Convertit et distribue automatiquement les données JSON dans **PostgreSQL (Merise)**, **MongoDB (115 200 mesures)** et **Redis** (100 % idempotent, **0 doublon**) |
+| API QueenBee | `queenbee-api` | `Dockerfile` (`node:20-alpine`) | `http://127.0.0.1:3000` (Swagger : `http://127.0.0.1:3000/docs`), démarre automatiquement après le chargement des données |
 
-### 3.4 Importer et vérifier les données
+### 3.4 Vérifier la distribution automatique des données
 
 ```bash
-# Importer les collections initiales (si base vierge)
+# Voir le rapport détaillé de distribution (PostgreSQL, MongoDB, Redis)
+docker compose logs data-bootstrap
+
+# Relancer manuellement la distribution (idempotent, 0 doublon)
 ./scripts/import_data.sh
 
-# Vérifier les données MongoDB
-docker exec -i queenbee-mongodb mongosh queenbee --quiet < scripts/verify_data.js
+# Valider les règles Merise sans toucher à PostgreSQL
+python3 scripts/convert_json_to_postgres.py --validate-only
 
-# Consulter le compteur du chargement automatique des 115 200 mesures
-docker compose logs mongodb-seed
-docker exec queenbee-mongodb mongosh queenbee --quiet --eval "db.measures.countDocuments()"
-# Résultat attendu : 115200
+# Vérifier les comptages dans MongoDB (attendu : 12 hives, 4+ inspections, 115 200 measures)
+docker exec queenbee-mongodb mongosh queenbee --quiet --eval "print('hives:', db.hives.countDocuments(), 'inspections:', db.inspections.countDocuments(), 'measures:', db.measures.countDocuments())"
+
+# Vérifier les tables Merise dans PostgreSQL / PostGIS (25 sites, 8 users, 12 hives, 37 hive_tags, 5 recoltes)
+docker exec queenbee-postgres psql -U queenbee -d queenbee -c "SELECT 'sites' AS table_name, COUNT(*) FROM sites UNION ALL SELECT 'users', COUNT(*) FROM users UNION ALL SELECT 'hives', COUNT(*) FROM hives UNION ALL SELECT 'hive_tags', COUNT(*) FROM hive_tags UNION ALL SELECT 'recoltes', COUNT(*) FROM recoltes;"
+
+# Vérifier les clés chargées dans Redis (avec authentification ACL queenbee_app)
+docker exec queenbee-redis sh -c 'redis-cli --user queenbee_app --pass "$REDIS_APP_PASSWORD" PING && redis-cli --user queenbee_app --pass "$REDIS_APP_PASSWORD" ZREVRANGE risque 0 4 WITHSCORES'
 ```
 
-### 3.5 Lancer l'API et exécuter les tests
+### 3.5 Exécuter les scripts de preuve MongoDB, Redis et Sauvegarde
 
 ```bash
-npm install
-npm start
+# MongoDB — J1-03 : requêtes commentées
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/requete_j1.js
+
+# MongoDB — J2-01 : pipelines d'agrégation
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/pipelines_j2.js
+
+# MongoDB — J2-02 : ordre des étapes ($match vs $sort)
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/j2_02_order_steps.js
+
+# MongoDB — J2-03 : validation JSON Schema (collMod)
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/j2_03_validation.js
+
+# MongoDB — J2-07 : pagination robuste par curseur (date, _id)
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/j2_07_cursor.js
+
+# MongoDB — J2-09 : règles de gouvernance et journal rejected_documents
+docker exec -i queenbee-mongodb mongosh queenbee --quiet < mongo/j2_09_governance.js
+
+# MongoDB — J2-08 : sauvegarde mongodump et restauration dans queenbee_test
+./scripts/j2_08_backup.sh
+
+# Redis — J3-01 : structures de données (hash, zset, list)
+./redis/j3_01_structures.sh
 ```
 
-Documentation Swagger accessible localement une fois l'API lancée, et suite de tests par exigence :
+### 3.6 Tester l'API et exécuter les preuves (`api/`)
+
+L'API est démarrée automatiquement dans le conteneur `queenbee-api` sur `http://127.0.0.1:3000` (Swagger UI : `http://127.0.0.1:3000/docs`).
+
+**Vérifications rapides via `curl` :**
 
 ```bash
-npm run test-api     # J2-04 / J2-05 : API inspections & protection contre l'injection NoSQL
+curl -s http://127.0.0.1:3000/synthese/SN-KOL-01
+curl -s http://127.0.0.1:3000/ruches/RU-0142/inspections
+```
+
+**Exécuter la suite de tests automatisés (`api/test_*.js`) :**
+
+```bash
+npm install          # une seule fois pour installer les dépendances locales
+npm run test-api     # J2-04 / J2-05 : API inspections & rejet injection NoSQL (400)
 npm run test-j2-06   # J2-06 : Saisies hors connexion idempotentes & conflits de version (409)
 npm run test-j2-09   # J2-09 : Traçabilité & journalisation dans rejected_documents
 npm run test-j3-02   # J3-02 : Cache-aside synthese:<site> & invalidation sur POST
 npm run test-j3-03   # J3-03 : Benchmark 100 requêtes avec vs sans cache Redis
 npm run test-j3-04   # J3-04 : Sessions jti & révocation
 npm run test-j3-05   # J3-05 : Blocage après 5 échecs de connexion (429, Lua atomique)
-npm run test-j3-06   # J3-06 : Limitation de débit 60 req/min/IP (429)
 npm run test-j3-07   # J3-07 : Vérification ACL Redis (NOAUTH / NOPERM)
 npm run test-j3-08   # J3-08 : Publication et réception d'alertes Pub/Sub
+npm run test-j3-06   # J3-06 : Limitation de débit 60 req/min/IP (à lancer en dernier car elle déclenche le 429 pendant 60 s)
 ```
+
+> *Mode dev local (optionnel) :* pour lancer l'API hors Docker, arrêter le conteneur `api` (`docker compose stop api`) puis exécuter `npm run dev`.
 
 ---
 
-## 4. Accès aux services et maintenance
+## 4. Aide-mémoire des commandes Docker
 
 ```bash
-# Consoles interactives
+# Construire et démarrer toute la stack (bases + distribution auto + API)
+docker compose up -d --build
+
+# Reconstruire et redémarrer uniquement l'API après une modification de code
+docker compose up -d --build api
+
+# Voir l'état de tous les conteneurs
+docker compose ps
+
+# Consulter les logs (en continu ou par service)
+docker compose logs -f api mongodb redis postgres
+docker compose logs data-bootstrap
+docker compose logs api
+
+# Ouvrir les consoles interactives des 3 bases
 docker exec -it queenbee-mongodb mongosh queenbee
-docker exec -it queenbee-redis redis-cli --user queenbee_app --pass "$REDIS_APP_PASSWORD"
+docker exec -it queenbee-redis sh -c 'redis-cli --user queenbee_app --pass "$REDIS_APP_PASSWORD"'
 docker exec -it queenbee-postgres psql -U queenbee -d queenbee
 
-# Consulter les logs
-docker compose logs -f mongodb redis postgres
-
-# Arrêter sans perdre les données
+# Arrêter / redémarrer sans perdre les données
 docker compose stop
+docker compose start
+docker compose down
 
-# Remise à zéro complète (supprime les volumes persistants)
-docker compose down -v && docker compose up -d
+# Remise à zéro complète (supprime les volumes persistants et recharge tout proprement)
+docker compose down -v && docker compose up -d --build
 ```
 
 ---
