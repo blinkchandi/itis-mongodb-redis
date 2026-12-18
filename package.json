@@ -1,0 +1,29 @@
+{
+  "name": "queenbee-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "node --watch api/server.js",
+    "test": "node --test api/*.test.js",
+    "test-api": "node api/test_http.js",
+    "test-j2-06": "node api/test_j2_06.js",
+    "test-j2-09": "node api/test_j2_09.js",
+    "test-j3-02": "node api/test_j3_02.js",
+    "test-j3-03": "node api/test_j3_03.js",
+    "test-j3-04": "node api/test_j3_04.js",
+    "test-j3-05": "node api/test_j3_05.js",
+    "test-j3-06": "node api/test_j3_06.js",
+    "test-j3-07": "node api/test_j3_07.js",
+    "test-j3-08": "node api/test_j3_08.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "ioredis": "^5.8.2",
+    "mongodb": "^7.10.1",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.1.12"
+  }
+}

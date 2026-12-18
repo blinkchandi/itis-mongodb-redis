@@ -1,0 +1,9 @@
+services:
+  redis:
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_APP_PASSWORD: ${REDIS_APP_PASSWORD}
+    volumes:
+      - redis_data:/data
+      - ./redis/init-secure.sh:/init-secure.sh:ro
+    command: ["sh", "/init-secure.sh"]
