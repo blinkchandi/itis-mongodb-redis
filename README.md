@@ -61,8 +61,7 @@
 
 ### 3.1 Prérequis
 
-- **Docker** & **Docker Compose** (`docker --version`, `docker compose version`)
-- **Node.js ≥ 20** & **npm** (pour exécuter l'API et les tests automatisés)
+- **Docker** & **Docker Compose** (`docker --version`, `docker compose version`) — *aucune installation locale de Node.js ni de `npm install` n'est nécessaire.*
 
 ### 3.2 Configurer l'environnement
 
@@ -155,23 +154,20 @@ curl -s http://127.0.0.1:3000/synthese/SN-KOL-01
 curl -s http://127.0.0.1:3000/ruches/RU-0142/inspections
 ```
 
-**Exécuter la suite de tests automatisés (`api/test_*.js`) :**
+**Exécuter la suite de tests automatisés (`api/test/test_*.js`) directement dans le conteneur Docker (sans `npm install` local) :**
 
 ```bash
-npm install          # une seule fois pour installer les dépendances locales
-npm run test-api     # J2-04 / J2-05 : API inspections & rejet injection NoSQL (400)
-npm run test-j2-06   # J2-06 : Saisies hors connexion idempotentes & conflits de version (409)
-npm run test-j2-09   # J2-09 : Traçabilité & journalisation dans rejected_documents
-npm run test-j3-02   # J3-02 : Cache-aside synthese:<site> & invalidation sur POST
-npm run test-j3-03   # J3-03 : Benchmark 100 requêtes avec vs sans cache Redis
-npm run test-j3-04   # J3-04 : Sessions jti & révocation
-npm run test-j3-05   # J3-05 : Blocage après 5 échecs de connexion (429, Lua atomique)
-npm run test-j3-07   # J3-07 : Vérification ACL Redis (NOAUTH / NOPERM)
-npm run test-j3-08   # J3-08 : Publication et réception d'alertes Pub/Sub
-npm run test-j3-06   # J3-06 : Limitation de débit 60 req/min/IP (à lancer en dernier car elle déclenche le 429 pendant 60 s)
+docker exec queenbee-api npm run test-api     # J2-04 / J2-05 : API inspections & rejet injection NoSQL (400)
+docker exec queenbee-api npm run test-j2-06   # J2-06 : Saisies hors connexion idempotentes & conflits de version (409)
+docker exec queenbee-api npm run test-j2-09   # J2-09 : Traçabilité & journalisation dans rejected_documents
+docker exec queenbee-api npm run test-j3-02   # J3-02 : Cache-aside synthese:<site> & invalidation sur POST
+docker exec queenbee-api npm run test-j3-03   # J3-03 : Benchmark 100 requêtes avec vs sans cache Redis
+docker exec queenbee-api npm run test-j3-04   # J3-04 : Sessions jti & révocation
+docker exec queenbee-api npm run test-j3-05   # J3-05 : Blocage après 5 échecs de connexion (429, Lua atomique)
+docker exec queenbee-api npm run test-j3-07   # J3-07 : Vérification ACL Redis (NOAUTH / NOPERM)
+docker exec queenbee-api npm run test-j3-08   # J3-08 : Publication et réception d'alertes Pub/Sub
+docker exec queenbee-api npm run test-j3-06   # J3-06 : Limitation de débit 60 req/min/IP (à lancer en dernier car elle déclenche le 429 pendant 60 s)
 ```
-
-> *Mode dev local (optionnel) :* pour lancer l'API hors Docker, arrêter le conteneur `api` (`docker compose stop api`) puis exécuter `npm run dev`.
 
 ---
 

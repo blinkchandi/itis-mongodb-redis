@@ -3,7 +3,10 @@ import "dotenv/config";
 import net from "node:net";
 
 const noAuthResponse = await new Promise((resolve, reject) => {
-  const socket = net.createConnection({ host: "127.0.0.1", port: 6379 });
+  const socket = net.createConnection({
+    host: process.env.REDIS_HOST || "127.0.0.1",
+    port: Number(process.env.REDIS_PORT || 6379)
+  });
   socket.once("error", reject);
   socket.once("connect", () => {
     socket.write("*1\r\n$4\r\nPING\r\n");
