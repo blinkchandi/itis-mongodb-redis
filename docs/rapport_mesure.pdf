@@ -1,0 +1,350 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 12398 >>
+stream
+0.110 0.140 0.180 rg
+0.00 767.89 595.28 74.00 re f
+0.920 0.700 0.030 rg
+0.00 763.89 595.28 4.00 re f
+1.000 1.000 1.000 rg
+BT /F2 14.2 Tf 36.00 815.89 Td (QUEENBEE - RAPPORT DE MESURE DES PERFORMANCES) Tj ET
+0.820 0.850 0.890 rg
+BT /F1 9.0 Tf 36.00 797.89 Td (MongoDB & Redis  |  ITIS Évry · Mastère 1 Développement  |  18 décembre 2026) Tj ET
+0.950 0.820 0.320 rg
+BT /F1 7.6 Tf 36.00 781.89 Td (Périmètre mesuré : Cache Redis \(J3-03, J3-02\), Index MongoDB \(J1-07\), Pipelines \(J2-02\), Curseur \(J2-07\), Sauvegarde \(J2-08\)) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.70 w
+36.00 695.89 123.32 54.00 re B
+0.080 0.500 0.240 rg
+36.00 746.89 123.32 3.00 re f
+0.380 0.430 0.490 rg
+BT /F2 6.8 Tf 44.00 733.89 Td (GAIN CACHE REDIS) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 14.8 Tf 44.00 714.89 Td (× 14,2) Tj ET
+0.380 0.430 0.490 rg
+BT /F1 6.9 Tf 44.00 702.89 Td (75,82 ms -> 5,34 ms) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.70 w
+169.32 695.89 123.32 54.00 re B
+0.110 0.360 0.680 rg
+169.32 746.89 123.32 3.00 re f
+0.380 0.430 0.490 rg
+BT /F2 6.8 Tf 177.32 733.89 Td (HIT RATE APPLICATIF) Tj ET
+0.110 0.360 0.680 rg
+BT /F2 14.8 Tf 177.32 714.89 Td (99 %) Tj ET
+0.380 0.430 0.490 rg
+BT /F1 6.9 Tf 177.32 702.89 Td (99 hits / 1 miss \(100 req\)) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.70 w
+302.64 695.89 123.32 54.00 re B
+0.080 0.500 0.240 rg
+302.64 746.89 123.32 3.00 re f
+0.380 0.430 0.490 rg
+BT /F2 6.8 Tf 310.64 733.89 Td (REQUÊTES MONGODB) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 14.8 Tf 310.64 714.89 Td (-99 %) Tj ET
+0.380 0.430 0.490 rg
+BT /F1 6.9 Tf 310.64 702.89 Td (100 sans cache -> 1 avec) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.70 w
+435.96 695.89 123.32 54.00 re B
+0.110 0.140 0.180 rg
+435.96 746.89 123.32 3.00 re f
+0.380 0.430 0.490 rg
+BT /F2 6.8 Tf 443.96 733.89 Td (VOLUME & BACKUP) Tj ET
+0.110 0.140 0.180 rg
+BT /F2 14.8 Tf 443.96 714.89 Td (115 200) Tj ET
+0.380 0.430 0.490 rg
+BT /F1 6.9 Tf 443.96 702.89 Td (115 224 docs restaurés \(0 err\)) Tj ET
+0.920 0.700 0.030 rg
+36.00 672.89 4.00 13.00 re f
+0.110 0.140 0.180 rg
+BT /F2 11.0 Tf 46.00 675.89 Td (1. Mesure du gain du cache Redis \(J3-03 & J3-02\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 8.1 Tf 36.00 661.89 Td (Protocole : série de 100 requêtes HTTP identiques sur GET /synthese/SN-KOL-01 \(agrégation sur 19 200 mesures) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 8.1 Tf 36.00 650.89 Td (du site parmi les 115 200 mesures générées en J1-06\). Deux modes comparés via npm run test-j3-03 : sans cache) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 8.1 Tf 36.00 639.89 Td (\(?cache=false\) puis avec cache-aside Redis \(clé synthese:SN-KOL-01, TTL variable 60-89 s, verrou) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 8.1 Tf 36.00 628.89 Td (lock:synthese:SN-KOL-01\). Purge préalable de la clé et des compteurs avant chaque série.) Tj ET
+0.110 0.140 0.180 rg
+36.00 593.89 523.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7.9 Tf 42.00 599.39 Td (Indicateur mesuré \(100 requêtes\)) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.9 Tf 242.00 599.39 Td (Sans cache) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.9 Tf 338.00 599.39 Td (Avec cache Redis) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.9 Tf 440.00 599.39 Td (Impact observé) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 575.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 42.00 581.39 Td (Temps de réponse moyen \(HTTP local\)) Tj ET
+0.760 0.180 0.180 rg
+BT /F2 7.8 Tf 242.00 581.39 Td (75,82 ms) Tj ET
+0.110 0.140 0.180 rg
+BT /F2 7.8 Tf 338.00 581.39 Td (5,34 ms) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 7.8 Tf 440.00 581.39 Td (×14,2 plus rapide \(-93 %\)) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 557.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 42.00 563.39 Td (Requêtes MongoDB estimées) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 242.00 563.39 Td (100) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 338.00 563.39 Td (1) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 7.8 Tf 440.00 563.39 Td (-99 % de charge base) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 539.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 42.00 545.39 Td (Compteurs applicatifs \(hits / misses\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 242.00 545.39 Td (0 / 100) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 338.00 545.39 Td (99 / 1) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 7.8 Tf 440.00 545.39 Td (Hit rate applicatif : 99 %) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 521.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 42.00 527.39 Td (Redis INFO stats \(keyspace hits / misses\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 242.00 527.39 Td (non sollicité) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 338.00 527.39 Td (122 / 6) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 7.8 Tf 440.00 527.39 Td (Taux global : 95,3 %) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 503.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 42.00 509.39 Td (Invalidation sur POST /inspections \(J3-02\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 242.00 509.39 Td (recalcul systématique) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 338.00 509.39 Td (EXISTS = 0 -> recalcul) Tj ET
+0.080 0.500 0.240 rg
+BT /F2 7.8 Tf 440.00 509.39 Td (Fraîcheur garantie \(1 -> 2 insp.\)) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.50 w
+36.00 443.89 523.28 50.00 re B
+0.110 0.140 0.180 rg
+BT /F2 8.0 Tf 46.00 480.89 Td (Comparaison visuelle du temps de réponse moyen \(ms - plus bas = meilleur\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 46.00 464.89 Td (Sans cache \(MongoDB\)) Tj ET
+0.760 0.180 0.180 rg
+161.00 462.89 318.28 10.00 re f
+0.760 0.180 0.180 rg
+BT /F2 8.0 Tf 485.28 464.89 Td (75,82 ms) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.8 Tf 46.00 450.89 Td (Avec cache \(Redis\)) Tj ET
+0.080 0.500 0.240 rg
+161.00 448.89 22.42 10.00 re f
+0.080 0.500 0.240 rg
+BT /F2 8.0 Tf 189.42 450.89 Td (5,34 ms  \(gain ×14,2\)) Tj ET
+0.920 0.700 0.030 rg
+36.00 420.89 4.00 13.00 re f
+0.110 0.140 0.180 rg
+BT /F2 11.0 Tf 46.00 423.89 Td (2. Synthèse des autres mesures MongoDB recensées \(J1-07, J2-02, J2-07, J2-08\)) Tj ET
+0.110 0.140 0.180 rg
+36.00 393.89 523.28 18.00 re f
+1.000 1.000 1.000 rg
+BT /F2 7.8 Tf 41.00 399.39 Td (Réf.) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.8 Tf 81.00 399.39 Td (Opération / Protocole) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.8 Tf 215.00 399.39 Td (Résultat mesuré) Tj ET
+1.000 1.000 1.000 rg
+BT /F2 7.8 Tf 409.00 399.39 Td (Enseignement clé) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 375.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F2 7.4 Tf 41.00 381.39 Td (J1-07) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 81.00 381.39 Td (Index {ruche_id: 1, date: -1}) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 215.00 381.39 Td (COLLSCAN 24 ms \(10 docs\) -> IXSCAN 7 ms \(3\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 409.00 381.39 Td (Gain ×3,4 ; supprime le tri mémoire) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 357.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F2 7.4 Tf 41.00 363.39 Td (J1-07) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 81.00 363.39 Td (Index 2dsphere & texte) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 215.00 363.39 Td (Créés sur hives.position et observations.texte) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 409.00 363.39 Td (Tests complémentaires requis sur data) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 339.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F2 7.4 Tf 41.00 345.39 Td (J2-02) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 81.00 345.39 Td (Pipeline $match vs $sort) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 215.00 345.39 Td (IXSCAN + PROJECTION_COVERED sur RU-0142) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 409.00 345.39 Td ($match en tête réduit le volume trié) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 321.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F2 7.4 Tf 41.00 327.39 Td (J2-07) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 81.00 327.39 Td (Pagination curseur \(date,_id\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 215.00 327.39 Td (IXSCAN + LIMIT/FETCH : 1 clé, 1 doc examiné) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 409.00 327.39 Td (Coût constant vs dérive de skip\(n\)) Tj ET
+1.000 1.000 1.000 rg
+0.830 0.860 0.900 RG
+0.40 w
+36.00 303.89 523.28 18.00 re B
+0.110 0.140 0.180 rg
+BT /F2 7.4 Tf 41.00 309.39 Td (J2-08) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 81.00 309.39 Td (mongodump / mongorestore) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 215.00 309.39 Td (115 224 docs restaurés \(queenbee_test\), 0 échec) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.4 Tf 409.00 309.39 Td (Intégrité et index préservés) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.60 w
+36.00 89.89 254.64 198.00 re B
+0.110 0.360 0.680 rg
+36.00 265.89 254.64 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9.2 Tf 46.00 273.39 Td (3. Interprétation des résultats) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 251.89 Td (- Accélération majeure sur les lectures répétées) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 241.39 Td (\(UC-G01\) : le cache Redis réduit la latence moyenne) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 230.89 Td (de 75,82 ms à 5,34 ms \(×14,2\) et absorbe 99 % des) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 220.39 Td (requêtes sur /synthese/:site.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 205.89 Td (- Préservation de MongoDB : sur 100 appels, une) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 195.39 Td (seule agrégation lourde \(19 200 mesures\) atteint) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 184.89 Td (MongoDB au lieu de 100.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 170.39 Td (- Cohérence et robustesse : l'invalidation sur POST) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 159.89 Td (/inspections garantit l'exactitude du tableau de) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 149.39 Td (bord ; le TTL variable \(60-89 s\) et le verrou) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 138.89 Td (propriétaire préviennent l'avalanche.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 124.39 Td (- Complémentarité : les index MongoDB \(J1-07, J2-02,) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 113.89 Td (J2-07\) optimisent les lectures à froid et les) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 103.39 Td (écritures, tandis que Redis accélère les lectures) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 46.00 92.89 Td (chaudes.) Tj ET
+0.960 0.970 0.980 rg
+0.830 0.860 0.900 RG
+0.60 w
+304.64 89.89 254.64 198.00 re B
+0.110 0.140 0.180 rg
+304.64 265.89 254.64 22.00 re f
+1.000 1.000 1.000 rg
+BT /F2 9.2 Tf 314.64 273.39 Td (4. Limites honnêtes & pistes) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 251.89 Td (- Environnement local Docker : MongoDB, Redis et) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 241.39 Td (l'API tournent sur le même poste \(réseau loopback\)) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 230.89 Td (sans charge concurrente externe ; les temps absolus) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 220.39 Td (sont indicatifs.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 205.89 Td (- Série unique de 100 requêtes : le benchmark J3-03) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 195.39 Td (doit être répété sur plusieurs exécutions pour) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 184.89 Td (obtenir une moyenne statistiquement stabilisée.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 170.39 Td (- Échantillon initial J1-07 : la mesure avant/après) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 159.89 Td (index \(24 ms -> 7 ms\) portait sur 10 mesures ; elle) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 149.39 Td (gagnerait à être rejouée sur les 115 200 mesures de) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 138.89 Td (J1-06.) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 124.39 Td (- Redis non durable : le cache peut être perdu sans) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 113.89 Td (gravité mais ne remplace jamais MongoDB ni) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 103.39 Td (PostgreSQL. Haute disponibilité et TLS restent hors) Tj ET
+0.110 0.140 0.180 rg
+BT /F1 7.7 Tf 314.64 92.89 Td (périmètre TP.) Tj ET
+0.830 0.860 0.900 RG
+0.60 w 36.00 32.00 m 559.28 32.00 l S
+0.380 0.430 0.490 rg
+BT /F1 6.3 Tf 36.00 20.00 Td (Sources \(docs/\) : j3_03_mesure_gain.md, j3_02_cache_tableau_bord.md, rapport_index.md, j2_02_ordre_etapes.md, j2_07_pagination.md, j2_08_sauvegarde.md) Tj ET
+0.380 0.430 0.490 rg
+BT /F2 7.0 Tf 519.28 20.00 Td (Page 1 / 1) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000263 00000 n 
+0000000360 00000 n 
+0000000462 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+12912
+%%EOF
