@@ -8,6 +8,7 @@ import {
   getDatabase,
   seedUsers
 } from "./config/db.js";
+import { closePostgres, connectPostgres } from "./config/postgres.js";
 import { closeRedis, connectRedis, getRedis } from "./config/redis.js";
 import apiRouter from "./routers/index.js";
 import { createSwaggerSpec } from "./swagger/swaggerSpec.js";
@@ -66,6 +67,11 @@ app.use((error, _req, res, _next) => {
 export async function startServer() {
   await connectDatabase(mongoUri, mongoDbName);
   await connectRedis();
+  try {
+    await connectPostgres();
+  } catch (error) {
+    console.warn("PostgreSQL indisponible au demarrage :", error.message);
+  }
   await seedUsers(getDatabase());
   await getDatabase().collection("inspections").createIndex(
     { ruche_id: 1, date: -1, _id: -1 }
@@ -91,5 +97,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 process.on("SIGINT", async () => {
   await closeDatabase();
   await closeRedis();
+  await closePostgres();
   process.exit(0);
 });

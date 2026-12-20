@@ -94,6 +94,11 @@ services:
       - PORT=3000
       - MONGODB_URI=mongodb://mongodb:27017
       - MONGODB_DB=${MONGODB_DB:-queenbee}
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=${POSTGRES_DB:-queenbee}
+      - POSTGRES_USER=${POSTGRES_USER:-queenbee}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change-me}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_URI=redis://${REDIS_USERNAME:-queenbee_app}:${REDIS_APP_PASSWORD}@redis:6379
