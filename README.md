@@ -1,6 +1,6 @@
 # QueenBee — Plateforme Apicole MongoDB, Redis & Gouvernance des Données
-
-> **Projet fil rouge · ITIS Évry — Mastère 1 Développement (16–18 décembre 2026)**  
+## Groupe: ETCHUCK JUMAIN GUIVICE, KENDA DONGMO INGRIDE RAISSA, SY El Housseine, ANDRIAMIHAMINA Brown-lee
+> **Projet fil rouge · INGETIS — Mastère 1 Développement **  
 > Plateforme de suivi apicole pour l'association **BeeAfrica** (25 coopératives, 8 sites pilotes, 400 ruches connectées au Sénégal, en Côte d'Ivoire et au Cameroun).
 
 ---
